@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+
+// Set PUBLIC_FORMSPREE_ID in .env (see .env.example). Until then the form
+// falls back to a mailto so submissions are never silently lost.
+const formspreeId = import.meta.env.PUBLIC_FORMSPREE_ID as string | undefined;
+const action = formspreeId ? `https://formspree.io/f/${formspreeId}` : `mailto:${site.email}`;
+---
+
+<form
+  class="contact"
+  method="POST"
+  action={action}
+  enctype={formspreeId ? undefined : 'text/plain'}
+>
+  <input type="hidden" name="_subject" value="New enquiry from resilient.tech" />
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+  <div class="field">
+    <label for="cf-name">Name *</label>
+    <input id="cf-name" name="name" type="text" required autocomplete="name" />
+  </div>
+  <div class="field">
+    <label for="cf-email">Email *</label>
+    <input id="cf-email" name="email" type="email" required autocomplete="email" />
+  </div>
+  <div class="field">
+    <label for="cf-company">Company</label>
+    <input id="cf-company" name="company" type="text" autocomplete="organization" />
+  </div>
+  <div class="field">
+    <label for="cf-interest">I’m interested in</label>
+    <select id="cf-interest" name="interest">
+      <option>India Compliance for ERPNext</option>
+      <option>ERPNext setup</option>
+      <option>Customisation (features, reports, print formats)</option>
+      <option>Data migration</option>
+      <option>Integrations (GST APIs, banks, RazorpayX, other services)</option>
+      <option>Training</option>
+      <option>Support &amp; maintenance</option>
+      <option>Something else</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="cf-message">Message *</label>
+    <textarea id="cf-message" name="message" required placeholder="Tell us about your business, what you use today, and what you need help with…"></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Send message</button>
+  <p class="form-note">
+    Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>. We’ll get back to you by email.
+  </p>
+</form>

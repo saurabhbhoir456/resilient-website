@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { products } from '../data/products';
+
+const ownStars = products.reduce((sum, p) => sum + p.stars, 0);
+---
+
+<BaseLayout
+  title="About"
+  description="Resilient Software Services LLP (Vadodara, since 2018) — makers of India Compliance and open-source ERPNext apps for GST compliance, payments and banking. We inspire business growth with simple, yet powerful software experiences."
+>
+  <div class="wrap page-head">
+    <p class="breadcrumbs"><a href="/">Home</a> › About</p>
+    <span class="eyebrow">About Resilient</span>
+    <h1>Simple, yet powerful software experiences</h1>
+    <p class="lead">
+      Resilient Software Services LLP is based in Vadodara, Gujarat. Since 2018 we’ve inspired business growth with simple,
+      yet powerful software experiences — today, primarily through ERPNext and the open-source apps we build on top of it.
+    </p>
+  </div>
+
+  <section style="padding-top:1rem">
+    <div class="wrap grid grid-2">
+      <div class="card">
+        <h3>What we’re known for</h3>
+        <p>
+          <strong>India Compliance</strong> — our flagship open-source app that integrates ERPNext with GST APIs for GSTR-1,
+          purchase reconciliation, e-invoicing and e-waybills. It’s the most-starred app in our GitHub organisation:
+          ★ {products[0].stars} and {products[0].forks} forks (December 2026 snapshot), with releases for ERPNext v15 and v16.
+        </p>
+        <p>
+          Around it, we’ve published <strong>{products.length} open-source products</strong> ({ownStars} GitHub stars between them at the time of writing):
+          RazorpayX and bank integrations, payment workflow automation, AI document extraction, digital signatures for PDFs,
+          and developer tools like Sync Customizations and MySQLClient for Frappe v15.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/products/">See all products</a>
+          <a class="btn btn-ghost" href={site.github} rel="noopener">GitHub organisation ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How we work</h3>
+        <p>
+          We’re an ERPNext services practice: setup, customisation, data migration, integrations, training and
+          support &amp; maintenance for clients who want business software that’s simple to start with and comprehensive enough to stay with.
+        </p>
+        <p>
+          When we build something a client needs, we publish it as open source where we can — and contribute suitable
+          work back to ERPNext/Frappe — so thousands of other users benefit too.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="/services/">Our services</a>
+          <a class="btn btn-ghost" href="/contact/">Work with us</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Find us</h3>
+        <p>
+          {site.address.line1}<br />{site.address.line2}
+        </p>
+        <ul class="clean">
+          <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.github} rel="noopener">GitHub — resilient-tech ↗</a></li>
+          <li><a href={site.linkedin} rel="noopener">LinkedIn ↗</a></li>
+          <li><a href={site.address.maps} rel="noopener">Office location on Google Maps ↗</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Follow the work</h3>
+        <p>
+          The fastest way to see what we’re shipping is GitHub: India Compliance releases land regularly for current
+          ERPNext versions, and the organisation’s 37 public repositories include our forks and contributions to the
+          wider Frappe ecosystem.
+        </p>
+        <ul class="clean">
+          <li><a href="https://github.com/resilient-tech/india-compliance/releases" rel="noopener">India Compliance releases ↗</a></li>
+          <li><a href="https://docs.indiacompliance.app" rel="noopener">India Compliance documentation ↗</a></li>
+          <li><a href="https://indiacompliance.app" rel="noopener">indiacompliance.app ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import type { Product } from '../data/products';
+
+interface Props { product: Product; }
+const { product } = Astro.props;
+---
+
+<article class="card product-card">
+  <div>
+    <span class:list={['tag', { 'tag-accent': product.flagship }]}>{product.flagship ? 'Flagship' : product.category}</span>
+    <h3 style="margin-top:0.7rem">
+      <a href={`/products/${product.slug}/`} style="color:inherit;text-decoration:none">{product.name}</a>
+    </h3>
+    <p>{product.description}</p>
+  </div>
+  <div class="spacer"></div>
+  <p class="meta">★ {product.stars} · Forks {product.forks} · {product.license}</p>
+  <div class="card-links">
+    <a href={`/products/${product.slug}/`}>Details →</a>
+    <a href={product.repo} rel="noopener">GitHub ↗</a>
+    {product.site && <a href={product.site} rel="noopener">Website ↗</a>}
+  </div>
+</article>

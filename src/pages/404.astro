@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page doesn’t exist on resilient.tech. Try the products, services or contact pages instead.">
+  <section>
+    <div class="wrap" style="text-align:center;max-width:640px">
+      <span class="eyebrow">404</span>
+      <h1>That page has moved on</h1>
+      <p class="lead" style="margin:0 auto 1.2rem">The page you’re looking for isn’t here. Try one of these instead:</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="/">Home</a>
+        <a class="btn btn-ghost" href="/products/">Products</a>
+        <a class="btn btn-ghost" href="/services/">Services</a>
+        <a class="btn btn-ghost" href="/contact/">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
