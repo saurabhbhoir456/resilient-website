@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, type Product } from '../../data/products';
+import type { GetStaticPaths } from 'astro';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props { product: Product; }
+const { product } = Astro.props;
+const related = products.filter((p) => p.slug !== product.slug && p.category === product.category);
+const others = related.length ? related : products.filter((p) => p.slug !== product.slug).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: product.name,
+  alternateName: product.short,
+  description: product.description,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: product.site ?? product.repo,
+  downloadUrl: product.repo,
+  license: product.license,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  author: { '@type': 'Organization', name: 'Resilient Software Services LLP', url: 'https://www.resilient.tech' },
+};
+---
+
+<BaseLayout
+  title={product.name}
+  description={`${product.name} by Resilient Tech — ${product.description}`}
+  jsonLd={product.flagship ? jsonLd : undefined}
+>
+  <div class="wrap page-head">
+    <p class="breadcrumbs"><a href="/">Home</a> › <a href="/products/">Products</a> › {product.name}</p>
+    <span class:list={['tag', { 'tag-accent': product.flagship }]}>{product.flagship ? 'Flagship product' : product.category}</span>
+    <h1 style="margin-top:0.7rem">{product.name}</h1>
+    <p class="lead">{product.description}</p>
+    <p class="meta">★ {product.stars} on GitHub · {product.forks} forks · License: {product.license} · Built for ERPNext / Frappe</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={product.repo} rel="noopener">View on GitHub ↗</a>
+      {product.site && <a class="btn btn-ghost" href={product.site} rel="noopener">Website ↗</a>}
+      {product.docs && <a class="btn btn-ghost" href={product.docs} rel="noopener">Documentation ↗</a>}
+      {product.demo && <a class="btn btn-ghost" href={product.demo} rel="noopener">Live demo ↗</a>}
+      <a class="btn btn-accent" href="/contact/">Ask us about setup &amp; support</a>
+    </div>
+  </div>
+
+  <section style="padding-top:1.5rem">
+    <div class="wrap">
+      <h2>Key features</h2>
+      <div class="grid grid-2">
+        {product.features.map((f) => (
+          <div class="card"><p style="margin:0;color:var(--text)"><strong>✓</strong> {f}</p></div>
+        ))}
+      </div>
+
+      <div class="card" style="margin-top:1.6rem">
+        <h3>Installation &amp; documentation</h3>
+        <p>
+          Install instructions, configuration and upgrades live in the repository
+          {product.docs && <> and the <a href={product.docs} rel="noopener">full documentation ↗</a></>}.
+          New to ERPNext? <a href="/services/">Our setup service</a> covers installation, SSL, email, backups and configuration for you.
+        </p>
+      </div>
+
+      <h2 style="margin-top:2.5rem">Related products</h2>
+      <div class="grid grid-3">
+        {others.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

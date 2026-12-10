@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+---
+
+<BaseLayout
+  title="Products"
+  description="Open-source ERPNext apps by Resilient Tech: India Compliance (GST), RazorpayX and bank integrations, Payments Processor, Sync Customizations, Transaction Parser, DocSigner and more."
+>
+  <div class="wrap page-head">
+    <p class="breadcrumbs"><a href="/">Home</a> › Products</p>
+    <span class="eyebrow">Open source products</span>
+    <h1>Products</h1>
+    <p class="lead">
+      Nine open-source ERPNext / Frappe apps by Resilient Tech — GST compliance, payments and banking,
+      AI document extraction, digital signatures and developer tools. Stars and forks are a December 2026 snapshot from GitHub.
+    </p>
+  </div>
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="grid grid-3">
+        {products.map((p) => <ProductCard product={p} />)}
+      </div>
+      <div class="card" style="margin-top:1.6rem">
+        <h3>Using ERPNext, but not yet compliant or integrated?</h3>
+        <p>
+          These products exist because clients needed them. If you need setup, customisation, data migration,
+          a bank/GST integration, training or support — that’s our services practice. <a href="/services/">See services →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

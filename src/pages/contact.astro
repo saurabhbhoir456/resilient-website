@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Resilient Software Services LLP (Vadodara) about ERPNext setup, customisation, data migration, integrations, training or support — or about India Compliance. Email: info@resilient.tech."
+>
+  <div class="wrap page-head">
+    <p class="breadcrumbs"><a href="/">Home</a> › Contact</p>
+    <span class="eyebrow">Get in touch</span>
+    <h1>We’d love to help you streamline your business processes</h1>
+    <p class="lead">
+      Fill the form below and we’ll get back to you quickly — or write to us directly.
+      Tell us what you use today, what’s not working, and what you’re hoping ERPNext (or India Compliance) will do.
+    </p>
+  </div>
+
+  <section style="padding-top:1rem">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start">
+      <ContactForm />
+      <div class="grid">
+        <div class="card">
+          <h3>Address</h3>
+          <p><a href={site.address.maps} rel="noopener">{site.address.line1}<br />{site.address.line2}</a></p>
+        </div>
+        <div class="card">
+          <h3>Email</h3>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <div class="card">
+          <h3>Elsewhere</h3>
+          <ul class="clean">
+            <li><a href={site.github} rel="noopener">GitHub — resilient-tech ↗</a></li>
+            <li><a href={site.linkedin} rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://indiacompliance.app" rel="noopener">India Compliance ↗</a> · <a href="https://docs.indiacompliance.app" rel="noopener">Docs ↗</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What happens next?</h3>
+          <ul class="clean">
+            <li>We read your message and reply by email.</li>
+            <li>If it’s a fit, we schedule a call to understand your processes.</li>
+            <li>You get a clear scope: what ERPNext/our apps cover, and what needs customising.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

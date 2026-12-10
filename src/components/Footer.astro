@@ -1,0 +1,53 @@
+---
+import { site } from '../data/site';
+import { products } from '../data/products';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>{site.shortName}</h3>
+        <p>{site.tagline}</p>
+        <p>
+          <a href={site.address.maps} rel="noopener">{site.address.line1}<br />{site.address.line2}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+      <div>
+        <h3>Products</h3>
+        <ul>
+          {products.slice(0, 6).map((p) => (
+            <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>
+          ))}
+          <li><a href="/products/">All products →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/services/">ERPNext services</a></li>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://indiacompliance.app" rel="noopener">India Compliance ↗</a></li>
+          <li><a href="https://docs.indiacompliance.app" rel="noopener">India Compliance docs ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Open source</h3>
+        <ul>
+          <li><a href={site.github} rel="noopener">GitHub organisation ↗</a></li>
+          <li><a href="https://github.com/resilient-tech/india-compliance" rel="noopener">india-compliance ↗</a></li>
+          <li><a href="https://frappe.io" rel="noopener">Built on Frappe &amp; ERPNext ↗</a></li>
+          <li><a href={site.linkedin} rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span>ERPNext and Frappe are trademarks of their respective owners. This site is not affiliated with Frappe.</span>
+    </div>
+  </div>
+</footer>

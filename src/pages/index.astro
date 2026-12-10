@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { site } from '../data/site';
+import { flagship, otherProducts } from '../data/products';
+import { services, processSteps, faqs } from '../data/services';
+---
+
+<BaseLayout
+  title="Resilient Tech"
+  description="Makers of India Compliance — simple, powerful GST compliance for ERPNext — and an ERPNext partner for setup, customisation, integrations, training and support. Vadodara, India."
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.shortName,
+    url: site.url,
+    description: site.tagline,
+  }}
+>
+  <!-- HERO (product-led) -->
+  <section class="section-dark hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" style="color:#7dd3c8">Resilient Software Services LLP · Vadodara, India</span>
+        <h1>ERPNext that actually fits Indian businesses.</h1>
+        <p class="lead">
+          We build <strong style="color:#fff">India Compliance</strong> — the open-source GST app for ERPNext used across India —
+          and help companies set up, customise and run ERPNext end-to-end: setup, migration, integrations, training and support.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href="/products/india-compliance/">Explore India Compliance</a>
+          <a class="btn btn-outline-light" href="/products/">All our products</a>
+          <a class="btn btn-outline-light" href="/contact/">Talk to us</a>
+        </div>
+        <p class="meta" style="margin-top:1.2rem;color:#9fb3c8">
+          ★ {flagship.stars} on GitHub · {flagship.forks} forks · Actively released for ERPNext v15 &amp; v16
+        </p>
+      </div>
+      <div class="check-card" aria-label="Illustrative compliance checklist">
+        <span class="tag tag-accent">India Compliance</span>
+        <h3 style="margin-top:0.6rem">Your GST, handled inside ERPNext</h3>
+        <p class="meta">Illustrative feature checklist — not a screenshot.</p>
+        <div class="row"><span>GSTR-1 preparation &amp; filing data</span><span class="pill">Automated</span></div>
+        <div class="row"><span>Purchase reconciliation (GSTR-2A/2B)</span><span class="pill">Maximise ITC</span></div>
+        <div class="row"><span>E-Invoice IRN &amp; QR code</span><span class="pill">NIC / IRP</span></div>
+        <div class="row"><span>E-Waybill generation &amp; updates</span><span class="pill">Bulk supported</span></div>
+        <div class="row"><span>GSTIN verification</span><span class="pill pill-amber">Real-time</span></div>
+        <div class="card-links">
+          <a href={flagship.site} rel="noopener">indiacompliance.app ↗</a>
+          <a href={flagship.docs} rel="noopener">Docs ↗</a>
+          <a href={flagship.repo} rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF / STATS -->
+  <section style="padding-top:2.5rem;padding-bottom:0">
+    <div class="wrap">
+      <div class="stats">
+        {site.stats.map((s) => (
+          <div class="stat">
+            <span class="num">{s.value}</span>
+            <span class="lbl">{s.label}</span>
+            <span class="det">{s.detail}</span>
+          </div>
+        ))}
+      </div>
+      <p class="meta" style="text-align:center;margin-top:0.8rem">GitHub figures are a December 2026 snapshot — see our <a href={site.github} rel="noopener">GitHub organisation</a> for live numbers.</p>
+    </div>
+  </section>
+
+  <!-- FLAGSHIP -->
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Flagship product</span>
+      <h2>India Compliance — GST compliance, simplified</h2>
+      <p class="lead">
+        India Compliance integrates ERPNext with GST APIs so recurring compliance is simple, swift and reliable.
+        It is free and open source (GPL-3.0), built on ERPNext and the Frappe Framework.
+      </p>
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        {flagship.features.map((f) => (
+          <div class="card"><p style="margin:0;color:var(--text)"><strong>✓</strong> {f}</p></div>
+        ))}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/products/india-compliance/">India Compliance details</a>
+        <a class="btn btn-ghost" href="https://indiacompliance.app" rel="noopener">indiacompliance.app ↗</a>
+        <a class="btn btn-ghost" href="https://docs.indiacompliance.app" rel="noopener">Documentation ↗</a>
+        <a class="btn btn-ghost" href="https://india-compliance.frappe.cloud/demo-login" rel="noopener">Try the demo ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE PRODUCTS -->
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">More open source</span>
+      <h2>Payments, banking and developer tools for ERPNext</h2>
+      <p class="lead">Nine open-source products in total — the same integrations we ship for clients, published for everyone.</p>
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        {otherProducts.slice(0, 6).map((p) => <ProductCard product={p} />)}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="/products/">See all products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Our services</span>
+      <h2>We make ERPNext a delightful experience for our clients</h2>
+      <p class="lead">Setup, customisation, data migration, integrations, training, and support &amp; maintenance — in Vadodara and remotely, anywhere.</p>
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        {services.map((s) => (
+          <div class="card">
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        ))}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/services/">Our services in detail</a>
+        <a class="btn btn-ghost" href="/contact/">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY / PRINCIPLES -->
+  <section class="section-dark">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#7dd3c8">Built on principles</span>
+      <h2>Open source first. India first.</h2>
+      <div class="grid grid-2" style="margin-top:1.4rem">
+        <div class="card" style="background:var(--ink-2);border-color:rgba(255,255,255,0.12)">
+          <h3 style="color:#fff">Open source</h3>
+          <p>Thousands of people worldwide — including us — contribute to ERPNext and Frappe. Our own apps are open source too, so the software gets better, well-tested and more secure for everyone.</p>
+        </div>
+        <div class="card" style="background:var(--ink-2);border-color:rgba(255,255,255,0.12)">
+          <h3 style="color:#fff">India-first problems</h3>
+          <p>GST returns, e-invoices, purchase reconciliation, bank payouts — the compliance and payments work Indian businesses do every month is exactly what our products automate.</p>
+        </div>
+        <div class="card" style="background:var(--ink-2);border-color:rgba(255,255,255,0.12)">
+          <h3 style="color:#fff">Contribute back</h3>
+          <p>When we customise ERPNext for a client, we contribute suitable work back upstream — so other users benefit, and our clients stay on the standard upgrade path.</p>
+        </div>
+        <div class="card" style="background:var(--ink-2);border-color:rgba(255,255,255,0.12)">
+          <h3 style="color:#fff">Simple, powerful experiences</h3>
+          <p>Our founding idea: business software should be simple and intuitive to get started with, web-based, cloud-ready and comprehensive — one place instead of many apps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">How we work</span>
+      <h2>From first call to go-live — and beyond</h2>
+      <div class="grid grid-2" style="margin-top:1.4rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        {processSteps.map((step) => (
+          <div class="card">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:0">
+    <div class="wrap faq" style="max-width:820px">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently asked</h2>
+      {faqs.slice(0, 4).map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="/services/#faq">More answers on Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-dark" style="text-align:center">
+    <div class="wrap" style="max-width:760px">
+      <h2>Ready to streamline your business processes?</h2>
+      <p class="lead" style="margin:0 auto">Tell us what you’re running today and what you need — ERPNext setup, GST compliance, a bank integration, or support. We’ll get back to you by email.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-accent" href="/contact/">Get in touch</a>
+        <a class="btn btn-outline-light" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
